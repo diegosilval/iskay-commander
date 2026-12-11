@@ -1,0 +1,105 @@
+name: Release
+
+# Publica un release cuando llega a main una versión nueva del pom.xml.
+# Ver docs/decisions/0005-release-automatico-desde-main.md.
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Nunca dos releases a la vez (dos push seguidos a main).
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: pwsh
+
+jobs:
+  release:
+    name: Publicar release
+    # Windows es obligatorio: el JAR incluye las librerías nativas de JavaFX
+    # del sistema donde se compila.
+    runs-on: windows-latest
+    # Una ejecución manual desde otra rama no publica nada.
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Leer la versión del pom.xml
+        id: version
+        run: |
+          # Entre comillas: PowerShell parte los argumentos -Dx=a.b en el punto.
+          $version = (mvn -B help:evaluate '-Dexpression=project.version' -q -DforceStdout | Out-String).Trim()
+          if ($LASTEXITCODE -ne 0 -or $version -notmatch '^\d+\.\d+\.\d+$') {
+            Write-Error "Versión inválida en pom.xml: '$version' (se espera X.Y.Z, sin -SNAPSHOT)"
+            exit 1
+          }
+          Write-Host "Versión del pom.xml: $version"
+          "version=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Comprobar si la versión ya fue publicada
+        id: tag
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          # Código 2 = el tag no existe; no debe tratarse como error.
+          $PSNativeCommandUseErrorActionPreference = $false
+          git ls-remote --exit-code --tags origin "refs/tags/v$env:VERSION" | Out-Null
+          $code = $LASTEXITCODE
+          if ($code -eq 0) {
+            Write-Host "La versión $env:VERSION ya fue publicada; nada que hacer"
+            "exists=true" >> $env:GITHUB_OUTPUT
+          } elseif ($code -eq 2) {
+            "exists=false" >> $env:GITHUB_OUTPUT
+          } else {
+            Write-Error "git ls-remote falló con código $code"
+            exit $code
+          }
+          exit 0
+
+      - name: Compilar y probar
+        if: steps.tag.outputs.exists == 'false'
+        run: mvn -B verify
+
+      - name: Preparar el JAR
+        if: steps.tag.outputs.exists == 'false'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          Copy-Item -LiteralPath "target/iskay-$env:VERSION.jar" -Destination "iskay-$env:VERSION-windows.jar"
+
+      - name: Crear tag y release
+        if: steps.tag.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          $notes = ./.github/scripts/release-notes.ps1 -Version $env:VERSION -Path CHANGELOG.md
+          $ghArgs = @(
+            "v$env:VERSION", "iskay-$env:VERSION-windows.jar",
+            '--title', "Iskay Commander $env:VERSION",
+            '--target', $env:GITHUB_SHA
+          )
+          if ($notes) {
+            Write-Host "Notas tomadas de la sección [$env:VERSION] del CHANGELOG.md"
+            $notes | Set-Content -LiteralPath release-notes.md -Encoding utf8NoBOM
+            $ghArgs += @('--notes-file', 'release-notes.md')
+          } else {
+            Write-Host "El CHANGELOG.md no tiene la sección [$env:VERSION]; se usan notas generadas"
+            $ghArgs += '--generate-notes'
+          }
+          gh release create @ghArgs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
