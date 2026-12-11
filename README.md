@@ -7,14 +7,30 @@
 Administrador de archivos de dos paneles al estilo Total Commander / Norton Commander,
 hecho con Java 25 y JavaFX 25. Plataforma objetivo: Windows.
 
-## Requisitos
+## Descargar
+
+Los JAR listos para usar están en la página de
+[Releases](https://github.com/diegosilval/iskay-commander/releases) del repositorio,
+con el nombre `iskay-X.Y.Z-windows.jar`. Requieren **Java 25** (JRE o JDK) en Windows;
+JavaFX ya viene incluido:
+
+```bash
+java -jar iskay-X.Y.Z-windows.jar
+```
+
+Cada versión que llega a `main` se publica automáticamente
+(ver [ADR-0005](docs/decisions/0005-release-automatico-desde-main.md)).
+
+## Compilar desde el código
+
+### Requisitos
 
 - JDK 25
 - Maven 3.9+
 
 Las dependencias (OpenJFX y JUnit 5) las descarga Maven.
 
-## Compilar
+### Compilar
 
 ```bash
 mvn package

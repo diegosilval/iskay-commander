@@ -78,7 +78,14 @@ comportamiento de la baseline y los cambios de documentación. Igual se registra
 - **Commits pequeños, en español, que empiecen con el número de la spec.**
   Por ejemplo: `004: diálogo de máscara`, `001: CommandTemplate con pruebas`.
   Lo ideal es un commit por tarea de `tasks.md`.
+- **Los cambios que no son specs** (infraestructura, CI, licencia, versiones, documentación general)
+  van en una rama `infra/nombre-corto`, también creada desde `main` actualizado.
+  Sus commits no llevan número de spec; describen el cambio en español.
+- **Cada rama que deba generar release sube la versión en `pom.xml` (SemVer) y agrega su entrada
+  en `CHANGELOG.md`.** Al llegar a `main`, `release.yml` publica `vX.Y.Z` con el JAR; si la versión
+  ya tiene tag, no publica nada. Ver [ADR-0005](docs/decisions/0005-release-automatico-desde-main.md).
 - **Antes de proponer el merge**, `mvn package` debe terminar con **todas las pruebas en verde**.
+  El CI (`ci.yml`) ejecuta `mvn -B verify` en Windows en cada push a `spec/**` e `infra/**`.
 - **El merge a `main` y el push los hace el usuario.** Al terminar, solo avisa que la rama está
   lista: nombre de la rama, resumen de los commits y resultado de `mvn package`.
   No hagas merge, push ni abras PR por tu cuenta.

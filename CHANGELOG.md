@@ -22,6 +22,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - Spec propuesta (sin implementar): [001-editor-configurable](docs/specs/001-editor-configurable/spec.md).
 - Licencia [Apache 2.0](LICENSE) y archivo [NOTICE](NOTICE), que declara que el JAR incluye
   OpenJFX (GPLv2 con Classpath Exception).
+- CI en GitHub Actions (`ci.yml`): `mvn -B verify` en Windows con Java 25 para las ramas
+  `spec/**` e `infra/**` y los PR a `main`.
+- Release automático (`release.yml`): cada versión nueva del `pom.xml` que llega a `main` se
+  publica como `vX.Y.Z` con el JAR `iskay-X.Y.Z-windows.jar`.
+  Ver [ADR-0005](docs/decisions/0005-release-automatico-desde-main.md).
+- README: secciones "Descargar" y "Licencia". `CLAUDE.md`: ramas `infra/` y regla de versión.
 
 ## [0.1.0] - 2026-12-11
 

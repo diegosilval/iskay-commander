@@ -10,3 +10,4 @@ que la sustituya y marca la anterior como "Sustituida por ADR-XXXX".
 | [0002](0002-launcher-para-el-jar.md) | Clase `Launcher` como main del JAR ejecutable | Aceptada |
 | [0003](0003-sin-librerias-extra.md) | Sin librerías fuera de JavaFX y JUnit 5 | Aceptada |
 | [0004](0004-renombrar-a-iskay-commander.md) | Renombrar el proyecto a Iskay Commander (`com.iskay`, `.iskay.properties` con migración) | Aceptada |
+| [0005](0005-release-automatico-desde-main.md) | Release automático desde `main`, versión tomada del `pom.xml` | Aceptada |
