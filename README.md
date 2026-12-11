@@ -1,5 +1,7 @@
 # Iskay Commander
 
+[![Licencia: Apache 2.0](https://img.shields.io/badge/licencia-Apache%202.0-blue.svg)](LICENSE)
+
 > **Iskay** significa "dos" en quechua, por sus dos paneles.
 
 Administrador de archivos de dos paneles al estilo Total Commander / Norton Commander,
@@ -91,3 +93,11 @@ Los valores por defecto están en `AppConfig`.
 | `ui`    | Paneles, ventana, atajos, diálogos y ejecución en segundo plano (`OperationRunner`, basado en `javafx.concurrent.Task`) |
 | `model` | `FileEntry`, listado y orden de carpetas (sin JavaFX) |
 | `ops`   | Copiar, mover, borrar, crear carpeta y abrir programas externos (sin JavaFX, con pruebas JUnit 5) |
+
+## Licencia
+
+Iskay Commander se distribuye bajo la [Apache License 2.0](LICENSE).
+Copyright 2026 Diego Silva.
+
+El JAR distribuido incluye OpenJFX, que tiene su propia licencia
+(GPLv2 con Classpath Exception). Ver [NOTICE](NOTICE).

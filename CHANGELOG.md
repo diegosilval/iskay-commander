@@ -20,6 +20,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   la spec [000-baseline](docs/specs/000-baseline/spec.md), plantillas de spec, plan y tareas,
   y los ADR 0001–0003.
 - Spec propuesta (sin implementar): [001-editor-configurable](docs/specs/001-editor-configurable/spec.md).
+- Licencia [Apache 2.0](LICENSE) y archivo [NOTICE](NOTICE), que declara que el JAR incluye
+  OpenJFX (GPLv2 con Classpath Exception).
 
 ## [0.1.0] - 2026-12-11
 

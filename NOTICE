@@ -1,0 +1,20 @@
+Iskay Commander
+Copyright 2026 Diego Silva
+
+Este producto se distribuye bajo la Apache License, Version 2.0.
+Ver el archivo LICENSE.
+
+-------------------------------------------------------------------------------
+Componentes de terceros
+-------------------------------------------------------------------------------
+
+El JAR distribuido (iskay-<versión>-windows.jar) incluye OpenJFX
+(org.openjfx:javafx-controls, javafx-graphics y javafx-base, con sus
+librerías nativas para Windows):
+
+  OpenJFX
+  https://openjdk.org/projects/openjfx/
+  Licencia: GNU General Public License, version 2, with the Classpath Exception
+  (GPLv2 + Classpath Exception)
+
+El código fuente de OpenJFX está disponible en https://github.com/openjdk/jfx.
