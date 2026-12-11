@@ -15,8 +15,8 @@ No se usan otras librerías (ver [ADR-0003](docs/decisions/0003-sin-librerias-ex
 | Compilar | `mvn compile` |
 | Probar | `mvn test` |
 | Ejecutar (desarrollo) | `mvn javafx:run` |
-| Empaquetar (JAR con dependencias) | `mvn package` → `target/iskay-1.0.0.jar` |
-| Ejecutar el JAR | `java -jar target/iskay-1.0.0.jar [carpetaIzq] [carpetaDer]` |
+| Empaquetar (JAR con dependencias) | `mvn package` → `target/iskay-0.2.0.jar` |
+| Ejecutar el JAR | `java -jar target/iskay-0.2.0.jar [carpetaIzq] [carpetaDer]` |
 
 ## Paquetes (`com.iskay`)
 

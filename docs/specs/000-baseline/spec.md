@@ -1,7 +1,7 @@
 # 000 — Baseline: comportamiento actual de Iskay Commander
 
 - **Estado:** Implementada (referencia viva)
-- **Versión:** 0.1.0 + cambios sin publicar (renombrado a Iskay Commander, [ADR-0004](../../decisions/0004-renombrar-a-iskay-commander.md))
+- **Versión:** 0.2.0 (renombrado a Iskay Commander, [ADR-0004](../../decisions/0004-renombrar-a-iskay-commander.md))
 - **Fecha:** 2026-12-11
 
 Este documento describe **lo que Iskay Commander hace hoy**. Es la referencia contra la que se

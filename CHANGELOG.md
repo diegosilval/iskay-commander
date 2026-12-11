@@ -6,6 +6,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+## [0.2.0] - 2026-12-11
+
 ### Cambiado
 - **El proyecto se llama ahora Iskay Commander** (antes JCommander; *iskay* = "dos" en quechua).
   Ver [ADR-0004](docs/decisions/0004-renombrar-a-iskay-commander.md).
@@ -49,5 +51,6 @@ Primera versión funcional. Comportamiento descrito en [000-baseline](docs/specs
 - JAR ejecutable con JavaFX incluido (`Launcher`) y `mvn javafx:run`.
 - 28 pruebas JUnit 5 de la lógica de archivos, el modelo y la configuración.
 
-[Sin publicar]: #
+[Sin publicar]: https://github.com/diegosilval/iskay-commander/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/diegosilval/iskay-commander/releases/tag/v0.2.0
 [0.1.0]: #

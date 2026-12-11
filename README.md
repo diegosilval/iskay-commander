@@ -36,7 +36,7 @@ Las dependencias (OpenJFX y JUnit 5) las descarga Maven.
 mvn package
 ```
 
-Este comando compila, ejecuta las pruebas y genera `target/iskay-1.0.0.jar`, un JAR
+Este comando compila, ejecuta las pruebas y genera `target/iskay-0.2.0.jar`, un JAR
 ejecutable que ya incluye JavaFX.
 
 ## Ejecutar
@@ -44,13 +44,13 @@ ejecutable que ya incluye JavaFX.
 ```bash
 mvn javafx:run
 # o bien
-java -jar target/iskay-1.0.0.jar
+java -jar target/iskay-0.2.0.jar
 ```
 
 Opcionalmente puedes indicar las carpetas iniciales de los paneles izquierdo y derecho:
 
 ```bash
-java -jar target/iskay-1.0.0.jar C:\proyectos D:\respaldo
+java -jar target/iskay-0.2.0.jar C:\proyectos D:\respaldo
 ```
 
 > La clase main del JAR es `com.iskay.app.Launcher`, que no extiende `Application`.

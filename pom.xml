@@ -6,7 +6,7 @@
 
     <groupId>com.iskay</groupId>
     <artifactId>iskay</artifactId>
-    <version>1.0.0</version>
+    <version>0.2.0</version>
     <packaging>jar</packaging>
     <name>Iskay Commander</name>
 
