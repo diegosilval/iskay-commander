@@ -1,0 +1,183 @@
+/* Iskay Commander - classic blue Commander look. All visual styling lives here. */
+
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+    -jc-panel: #000080;
+    -jc-panel-dark: #000060;
+    -jc-text: #c8e6ff;
+    -jc-dir-text: #ffffff;
+    -jc-marked: #ffff55;
+    -jc-cursor: #008b8b;
+    -jc-header: #ffff80;
+}
+
+/* ---- layout ---- */
+.split-pane {
+    -fx-background-color: #000040;
+    -fx-padding: 0;
+    -fx-background-insets: 0;
+}
+.split-pane > .split-pane-divider {
+    -fx-background-color: #000040;
+    -fx-padding: 0 1 0 1;
+}
+
+/* ---- panels ---- */
+.file-panel {
+    -fx-background-color: -jc-panel;
+    -fx-padding: 3;
+    -fx-spacing: 3;
+    -fx-border-color: #3a3a9a;
+    -fx-border-width: 2;
+}
+.file-panel:active-panel {
+    -fx-border-color: #00c8c8;
+}
+
+.drive-box {
+    -fx-base: #24247a;
+    -fx-background-radius: 0;
+    -fx-pref-width: 70;
+}
+.path-field {
+    -fx-background-color: -jc-panel-dark;
+    -fx-text-fill: #9a9ad0;
+    -fx-background-radius: 0;
+    -fx-highlight-fill: -jc-cursor;
+}
+.file-panel:active-panel .path-field {
+    -fx-background-color: -jc-cursor;
+    -fx-text-fill: #ffffff;
+}
+.path-field:focused {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #000000;
+}
+
+.status-line {
+    -fx-background-color: -jc-panel-dark;
+    -fx-text-fill: #b0b0e0;
+    -fx-padding: 2 6 2 6;
+}
+
+/* ---- file table ---- */
+.table-view {
+    -fx-background-color: -jc-panel;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-table-cell-border-color: transparent;
+}
+.table-view .placeholder .label {
+    -fx-text-fill: #8080c0;
+}
+.table-view .column-header-background,
+.table-view .column-header-background .filler {
+    -fx-background-color: -jc-panel-dark;
+}
+.table-view .column-header {
+    -fx-background-color: -jc-panel-dark;
+    -fx-border-color: #2a2a8a;
+    -fx-border-width: 0 1 1 0;
+}
+.table-view .column-header .label {
+    -fx-text-fill: -jc-header;
+    -fx-font-weight: bold;
+}
+.table-view .column-header .arrow {
+    -fx-background-color: -jc-header;
+}
+
+.table-row-cell,
+.table-row-cell:empty,
+.table-row-cell:odd {
+    -fx-background-color: -jc-panel;
+    -fx-cell-size: 21px;
+}
+.table-row-cell .table-cell {
+    -fx-text-fill: -jc-text;
+    -fx-padding: 0 4 0 4;
+}
+.table-row-cell:directory .table-cell {
+    -fx-text-fill: -jc-dir-text;
+    -fx-font-weight: bold;
+}
+.table-cell.number-column {
+    -fx-alignment: center-right;
+}
+
+/* Marked files (Insert / Space) */
+.table-row-cell:marked .table-cell {
+    -fx-text-fill: -jc-marked;
+    -fx-font-weight: bold;
+}
+
+/* Cursor: a solid bar in the active panel, an outline in the inactive one */
+.table-row-cell:selected {
+    -fx-background-color: -jc-panel;
+    -fx-border-color: #5a5ac0;
+    -fx-border-width: 1;
+}
+.file-panel:active-panel .table-row-cell:selected {
+    -fx-background-color: -jc-cursor;
+    -fx-border-width: 0;
+}
+.file-panel:active-panel .table-row-cell:selected .table-cell {
+    -fx-text-fill: #ffffff;
+}
+.file-panel:active-panel .table-row-cell:selected:marked .table-cell {
+    -fx-text-fill: -jc-marked;
+}
+
+/* ---- scroll bars ---- */
+.file-panel .scroll-bar {
+    -fx-background-color: -jc-panel-dark;
+    -fx-background-radius: 0;
+}
+.file-panel .scroll-bar .thumb {
+    -fx-background-color: #4646b0;
+    -fx-background-radius: 0;
+    -fx-background-insets: 1;
+}
+.file-panel .scroll-bar .increment-button,
+.file-panel .scroll-bar .decrement-button {
+    -fx-background-color: -jc-panel-dark;
+    -fx-background-radius: 0;
+}
+.file-panel .scroll-bar .increment-arrow,
+.file-panel .scroll-bar .decrement-arrow {
+    -fx-background-color: #9090d0;
+}
+.file-panel .corner {
+    -fx-background-color: -jc-panel-dark;
+}
+
+/* ---- function-key bar ---- */
+.function-bar {
+    -fx-background-color: #000000;
+    -fx-padding: 3;
+    -fx-spacing: 3;
+}
+.function-bar .button {
+    -fx-background-color: #00a8a8;
+    -fx-background-radius: 0;
+    -fx-text-fill: #000000;
+    -fx-font-size: 12px;
+    -fx-padding: 4 6 4 6;
+}
+.function-bar .button:hover {
+    -fx-background-color: #55ffff;
+}
+.function-bar .button:armed {
+    -fx-background-color: #ffffff;
+}
+
+/* ---- progress dialog ---- */
+.progress-dialog {
+    -fx-padding: 14;
+    -fx-spacing: 10;
+    -fx-background-color: #c0c0c0;
+}
+.progress-dialog .current-file {
+    -fx-font-family: "Consolas";
+}
