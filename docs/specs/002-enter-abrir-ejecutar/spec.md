@@ -44,7 +44,8 @@ Las carpetas y `..` no cambian (REQ-KEY-03).
   - las aplicaciones de consola se abren en su **propia ventana de consola visible**;
   - las aplicaciones gráficas abren su ventana normalmente.
 - **REQ-002-02 — Scripts por lotes (`.bat`, `.cmd`).** Enter los ejecuta en una **ventana de consola
-  nueva**, con **su carpeta** como directorio de trabajo.
+  nueva**, con **su carpeta** como directorio de trabajo. Al terminar el script, la consola se cierra
+  o queda abierta según la clave `batch.keepConsoleOpen` (REQ-002-11).
 - **REQ-002-03 — Scripts de PowerShell (`.ps1`).** Lo que hace Enter depende de la clave
   `ps1.action` (REQ-002-10). Con el valor por defecto, `ask`, aparece el diálogo
   **"¿Qué hacer con «script.ps1»?"** con estas opciones:
@@ -89,6 +90,27 @@ Las carpetas y `..` no cambian (REQ-KEY-03).
 
   Un valor ausente o inválido equivale a `ask`. La clave se conserva al guardar la configuración
   (REQ-PER-01). Cuando exista el diálogo de Configuración (spec 001), también podrá elegirse allí.
+- **REQ-002-11 — Consola de `.bat`/`.cmd` al terminar.** La clave `batch.keepConsoleOpen` admite:
+  - `false` (por defecto): la consola **se cierra al terminar**, como en el Explorador (`cmd /c`);
+  - `true`: la consola **queda abierta** al terminar (`cmd /k`), en la carpeta del script, para leer
+    la salida o seguir escribiendo comandos.
+
+  Un valor ausente o inválido equivale a `false`. No afecta a los `.ps1` (siempre usan `-NoExit`,
+  REQ-002-04a) ni a los `.exe` de consola.
+- **REQ-002-12 — Confirmar antes de ejecutar.** La clave `run.confirm` admite:
+  - `false` (por defecto): no se pide confirmación, como en el Explorador;
+  - `true`: antes de **ejecutar** un programa o script, la app muestra el diálogo
+    **"¿Ejecutar «nombre»?"** con la ruta completa y los botones **Ejecutar** / **Cancelar**.
+    **Cancelar es el botón predeterminado**, para que un Enter accidental no ejecute nada; Esc también cancela.
+
+  La confirmación se aplica a:
+  - Enter y Shift+Enter sobre `.exe`, `.com`, `.bat` y `.cmd`;
+  - un `.ps1` con `ps1.action=run`. Con `ask`, el propio diálogo ya confirma y no se pregunta dos veces.
+
+  No se aplica a abrir documentos (REQ-002-04). Un valor ausente o inválido equivale a `false`.
+- **REQ-002-13 — Claves de configuración.** `ps1.action`, `batch.keepConsoleOpen` y `run.confirm` se
+  leen del `.properties` al arrancar y se conservan al guardar (REQ-PER-01). Cuando exista el
+  diálogo de Configuración (spec 001), también podrán cambiarse allí.
 
 ### Opciones consideradas para `.ps1` (decisión: D, por defecto `ask`)
 
@@ -105,7 +127,7 @@ Las carpetas y `..` no cambian (REQ-KEY-03).
 |--------------------|--------|------|
 | REQ-KEY-03 | modifica | Enter distingue entre ejecutables, scripts, `.ps1` y el resto; mensaje propio cuando no hay asociación |
 | Tabla REQ-KEY (sección 2) | agrega | Shift+Enter = abrir con la asociación de Windows (REQ-002-09) |
-| REQ-PER-01, REQ-PER-02 | modifica | Clave `ps1.action` (REQ-002-10) |
+| REQ-PER-01, REQ-PER-02 | modifica | Claves `ps1.action`, `batch.keepConsoleOpen` y `run.confirm` (REQ-002-10 a 13) |
 
 ## Criterios de aceptación
 
@@ -135,6 +157,11 @@ lanzó la app.
 | CA-15 | 09, 05 | **Cuando** se pulsa Shift+Enter sobre `archivo.zzqx9`, **entonces** aparece el mismo diálogo propio de "sin asociación" que con Enter | Manual |
 | CA-16 | 10 | **Dados** `ps1.action=run`, `open`, `ask`, `xyz` o la clave ausente, **cuando** se carga la configuración, **entonces** la acción es la indicada (`xyz` y la ausente dan `ask`) y la clave se conserva al guardar | JUnit (`SettingsStoreTest`) |
 | CA-17 | 10 | **Con** `ps1.action=run`, **cuando** se pulsa Enter sobre `prueba.ps1`, **entonces** se ejecuta sin diálogo; **con** `open`, se abre en el Bloc de notas | Manual |
+| CA-18 | 11 | **Con** `batch.keepConsoleOpen` ausente, **cuando** se pulsa Enter sobre un `.bat` sin `pause`, **entonces** la consola se cierra al terminar; **con** `true`, queda abierta con el prompt en la carpeta del script | Manual |
+| CA-19 | 11 | El comando construido para un `.bat` usa `cmd /c` con `false` y `cmd /k` con `true` | JUnit (sobre el comando generado) |
+| CA-20 | 12 | **Con** `run.confirm=true`, **cuando** se pulsa Enter sobre `prueba.exe`, **entonces** aparece "¿Ejecutar «prueba.exe»?" con Cancelar como botón predeterminado: Enter o Esc no ejecutan nada y "Ejecutar" sí ejecuta. Lo mismo con Shift+Enter, `.bat` y `.ps1` con `ps1.action=run` | Manual |
+| CA-21 | 12 | **Con** `run.confirm=true`, **cuando** se pulsa Enter sobre un `.txt` o un `.ps1` con `ps1.action=ask`, **entonces** no aparece el diálogo de confirmación (solo el de `.ps1`, en el segundo caso) | Manual |
+| CA-22 | 11, 12, 13 | **Dados** valores válidos, inválidos (`si`, `1`) y ausentes de `batch.keepConsoleOpen` y `run.confirm`, **entonces** se cargan como `true`/`false` (inválido o ausente = `false`) y se conservan al guardar | JUnit (`SettingsStoreTest`) |
 
 ## Fuera de alcance
 
@@ -154,7 +181,9 @@ lanzó la app.
    bloquea el script, se ve el error. *Decisión del usuario.* → REQ-002-03, 04a y 10.
 2. **Shift+Enter** siempre abre con la asociación de Windows; Enter hace la acción propia de
    Iskay. *Decisión del usuario* (válida también para la spec 003). → REQ-002-09.
-3. **La consola de `.bat`/`.cmd` al terminar** se cierra como en el Explorador; quien necesite ver
-   la salida pone `pause`. *Se adoptó la recomendación; el usuario no indicó otra cosa.*
-4. **No se pide confirmación antes de ejecutar** un `.exe`/`.bat`, por coherencia con el Explorador
-   y Total Commander. *Se adoptó la recomendación; el usuario no indicó otra cosa.*
+3. **La consola de `.bat`/`.cmd` al terminar** es configurable (`batch.keepConsoleOpen`): por
+   defecto se cierra, como en el Explorador, y con `true` queda abierta. *Ajuste del usuario,
+   2026-12-11* (reemplaza la recomendación adoptada antes). → REQ-002-11.
+4. **La confirmación antes de ejecutar** es configurable (`run.confirm`): por defecto no se pide, y
+   con `true` sí. *Ajuste del usuario, 2026-12-11* (reemplaza la recomendación adoptada antes). → REQ-002-12.
+   Dos detalles propuestos al redactarlo: la confirmación también cubre Shift+Enter, y Cancelar es el botón predeterminado.
