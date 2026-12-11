@@ -68,6 +68,21 @@ Arquitectura y puntos de extensión: [docs/architecture.md](docs/architecture.md
 No necesitan spec: los refactors sin cambio de comportamiento, los arreglos que restauran el
 comportamiento de la baseline y los cambios de documentación. Igual se registran en el CHANGELOG.
 
+## Git
+
+- **Nunca hagas commit directo en `main`.**
+- **Cada spec se trabaja en su propia rama `spec/NNN-nombre-corto`**, creada desde `main` actualizado:
+  ```bash
+  git checkout main && git pull && git checkout -b spec/NNN-nombre-corto
+  ```
+- **Commits pequeños, en español, que empiecen con el número de la spec.**
+  Por ejemplo: `004: diálogo de máscara`, `001: CommandTemplate con pruebas`.
+  Lo ideal es un commit por tarea de `tasks.md`.
+- **Antes de proponer el merge**, `mvn package` debe terminar con **todas las pruebas en verde**.
+- **El merge a `main` y el push los hace el usuario.** Al terminar, solo avisa que la rama está
+  lista: nombre de la rama, resumen de los commits y resultado de `mvn package`.
+  No hagas merge, push ni abras PR por tu cuenta.
+
 ## Pruebas de la UI y advertencias
 
 - No hay pruebas automáticas de la UI. Antes de cerrar una spec, recorre a mano la lista de
